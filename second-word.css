@@ -1,0 +1,397 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: #1a1aff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(120, 80, 255, 0.3) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(255, 80, 200, 0.2) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#game-screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-family: "Fredoka One", cursive;
+  font-size: 38px;
+  color: white;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 560px;
+}
+
+.level-badge {
+  font-family: "Fredoka One", cursive;
+  font-size: 30px;
+  color: #ffe234;
+  text-shadow: 0 2px 12px rgba(255, 226, 52, 0.4);
+  letter-spacing: 1px;
+}
+
+.game-layout {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: white;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.letter {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #222;
+  font-size: 22px;
+  font-family: "Fredoka One", cursive;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.letter:hover {
+  transform: scale(1.15);
+  background: #ffe234;
+}
+.letter.active {
+  background: #ff8c00;
+  color: white;
+  transform: scale(1.05);
+}
+
+.l1 {
+  top: 20px;
+  left: 85px;
+}
+.l2 {
+  top: 85px;
+  left: 8px;
+}
+.l3 {
+  top: 85px;
+  right: 8px;
+}
+.l4 {
+  bottom: 32px;
+  left: 45px;
+}
+.l5 {
+  bottom: 32px;
+  right: 45px;
+}
+
+.words-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-box {
+  width: 200px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.player-word {
+  font-family: "Fredoka One", cursive;
+  font-size: 26px;
+  letter-spacing: 6px;
+  color: white;
+}
+
+.word-box.error {
+  animation: shake 0.4s;
+  background: rgba(255, 60, 60, 0.5);
+  border-color: #ff4d4d;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.btn-row {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  padding: 13px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: "Fredoka One", cursive;
+  font-size: 18px;
+  transition: all 0.15s;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-validate {
+  background: #ffe234;
+  color: #333;
+}
+.btn-clear {
+  background: white;
+  color: #333;
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 560px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: -8px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffe234, #ff8c00);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+#end-screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 32px 16px 48px;
+  min-height: 100vh;
+}
+
+.end-title {
+  font-family: "Fredoka One", cursive;
+  font-size: 42px;
+  color: white;
+  text-align: center;
+  margin-bottom: 8px;
+  text-shadow: 0 4px 24px rgba(255, 226, 52, 0.5);
+}
+.end-subtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.level-card {
+  background: rgba(30, 30, 180, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  animation: cardIn 0.5s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mini-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: white;
+  position: relative;
+  flex-shrink: 0;
+}
+.mini-letter {
+  font-family: "Fredoka One", cursive;
+  font-size: 13px;
+  color: #222;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f0f0f0;
+}
+.ml1 {
+  top: 6px;
+  left: 34px;
+}
+.ml2 {
+  top: 34px;
+  left: 2px;
+}
+.ml3 {
+  top: 34px;
+  right: 2px;
+}
+.ml4 {
+  bottom: 10px;
+  left: 16px;
+}
+.ml5 {
+  bottom: 10px;
+  right: 16px;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-level {
+  font-family: "Fredoka One", cursive;
+  font-size: 16px;
+  color: #ffe234;
+  margin-bottom: 8px;
+}
+
+.card-words {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card-word-box {
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: "Fredoka One", cursive;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.finished-badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ffe234;
+  color: #333;
+  font-family: "Fredoka One", cursive;
+  font-size: 13px;
+  padding: 4px 14px;
+  border-radius: 50px;
+}
+
+.replay-btn {
+  display: block;
+  margin: 36px auto 0;
+  background: #ffe234;
+  color: #222;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 50px;
+  font-family: "Fredoka One", cursive;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(255, 226, 52, 0.4);
+  transition: all 0.15s;
+}
+.replay-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 11px;
+  height: 18px;
+  top: -20px;
+  animation: cffall linear forwards;
+  pointer-events: none;
+  z-index: 999;
+  border-radius: 2px;
+}
+@keyframes cffall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
